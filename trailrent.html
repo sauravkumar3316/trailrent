@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TrailRent — Gear Up, Go Further</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d0d0d;
+  --stone:#f5f2ed;
+  --rust:#c94a1a;
+  --rust-light:#f0d5cb;
+  --mist:#8fa89a;
+  --snow:#ffffff;
+  --charcoal:#2a2a2a;
+  --border:#e0dbd4;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--stone);color:var(--ink);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(245,242,237,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--ink);letter-spacing:2px}
+.nav-logo span{color:var(--rust)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.82rem;font-weight:500;color:var(--charcoal);text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--rust)}
+.nav-cta{background:var(--ink);color:var(--snow);padding:.6rem 1.4rem;border:none;font-family:'Inter',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.nav-cta:hover{background:var(--rust)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;padding-top:80px}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:4rem 3rem 4rem 3rem}
+.hero-eyebrow{font-size:0.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--rust);margin-bottom:1.5rem}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,8vw,7rem);line-height:.95;color:var(--ink);margin-bottom:1.5rem}
+.hero-title em{font-family:'DM Serif Display',serif;font-style:italic;color:var(--rust)}
+.hero-sub{font-size:1rem;line-height:1.7;color:#555;max-width:420px;margin-bottom:2.5rem}
+.hero-actions{display:flex;gap:1rem;align-items:center}
+.btn-primary{background:var(--rust);color:var(--snow);padding:.9rem 2.2rem;border:none;font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.btn-primary:hover{background:#a83a12}
+.btn-outline{background:transparent;color:var(--ink);padding:.9rem 2.2rem;border:1.5px solid var(--ink);font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.btn-outline:hover{background:var(--ink);color:var(--snow)}
+.hero-right{position:relative;background:var(--ink);overflow:hidden}
+.hero-mountain-svg{width:100%;height:100%;object-fit:cover}
+.hero-stats{position:absolute;bottom:2.5rem;left:2rem;display:flex;gap:2rem}
+.stat-item{color:var(--snow)}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--snow);display:block;line-height:1}
+.stat-label{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--mist)}
+
+/* MARQUEE */
+.marquee-bar{background:var(--rust);padding:.7rem 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-block;animation:marquee 18s linear infinite}
+.marquee-track span{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:3px;color:var(--snow);margin:0 2rem}
+.marquee-track span.dot{color:rgba(255,255,255,0.4);margin:0 .5rem}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* CATEGORIES */
+.section{padding:6rem 3rem}
+.section-label{font-size:0.72rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--rust);margin-bottom:.8rem}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3rem);color:var(--ink);margin-bottom:3rem;line-height:1.2}
+.categories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.cat-card{position:relative;background:var(--snow);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;group:true}
+.cat-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.12)}
+.cat-icon-area{height:180px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden}
+.cat-card:nth-child(1) .cat-icon-area{background:#e8f0ec}
+.cat-card:nth-child(2) .cat-icon-area{background:#ede8e0}
+.cat-card:nth-child(3) .cat-icon-area{background:#e8eaf0}
+.cat-card:nth-child(4) .cat-icon-area{background:#f0e8e8}
+.cat-body{padding:1.2rem}
+.cat-name{font-weight:600;font-size:1rem;color:var(--ink);margin-bottom:.3rem}
+.cat-count{font-size:0.78rem;color:var(--mist);letter-spacing:1px}
+.cat-arrow{position:absolute;bottom:1.2rem;right:1.2rem;width:32px;height:32px;background:var(--ink);display:flex;align-items:center;justify-content:center;color:var(--snow);font-size:1rem;opacity:0;transition:opacity .2s}
+.cat-card:hover .cat-arrow{opacity:1}
+
+/* FEATURED GEAR */
+.featured{background:var(--snow)}
+.gear-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.gear-card{border:1px solid var(--border);background:var(--stone);overflow:hidden;position:relative;cursor:pointer;transition:transform .25s}
+.gear-card:hover{transform:translateY(-4px)}
+.gear-img{height:220px;display:flex;align-items:center;justify-content:center;font-size:5rem;background:var(--snow);border-bottom:1px solid var(--border);position:relative}
+.gear-badge{position:absolute;top:1rem;left:1rem;background:var(--rust);color:var(--snow);font-size:0.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.3rem .7rem}
+.gear-body{padding:1.4rem}
+.gear-name{font-weight:600;font-size:1rem;color:var(--ink);margin-bottom:.3rem}
+.gear-brand{font-size:0.75rem;color:var(--mist);letter-spacing:1px;text-transform:uppercase;margin-bottom:1rem}
+.gear-price-row{display:flex;align-items:baseline;justify-content:space-between}
+.gear-price{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--rust)}
+.gear-per{font-size:0.72rem;color:var(--mist)}
+.rent-btn{background:var(--ink);color:var(--snow);border:none;padding:.55rem 1.2rem;font-family:'Inter',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.rent-btn:hover{background:var(--rust)}
+
+/* HOW IT WORKS */
+.how{background:var(--ink);color:var(--snow)}
+.how .section-title{color:var(--snow)}
+.how .section-label{color:var(--rust)}
+.steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem}
+.step{position:relative;padding-top:1rem}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--rust);opacity:.25;line-height:1;margin-bottom:.5rem}
+.step-title{font-weight:600;font-size:1.05rem;color:var(--snow);margin-bottom:.6rem}
+.step-desc{font-size:0.85rem;line-height:1.7;color:var(--mist)}
+.step-line{position:absolute;top:4.5rem;right:0;width:40%;height:1px;background:var(--rust);opacity:.3}
+.step:last-child .step-line{display:none}
+
+/* DESTINATIONS */
+.dest-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:1.5rem;height:500px}
+.dest-card{position:relative;overflow:hidden;cursor:pointer;background:var(--charcoal)}
+.dest-card:first-child{grid-row:1/3}
+.dest-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:6rem;filter:grayscale(20%)}
+.dest-card:nth-child(1) .dest-bg{background:linear-gradient(135deg,#1a2a1f,#2d4a35);font-size:8rem}
+.dest-card:nth-child(2) .dest-bg{background:linear-gradient(135deg,#1a1f2a,#2d3545)}
+.dest-card:nth-child(3) .dest-bg{background:linear-gradient(135deg,#2a1f1a,#453530)}
+.dest-card:nth-child(4) .dest-bg{background:linear-gradient(135deg,#1f1a2a,#352d45)}
+.dest-card:nth-child(5) .dest-bg{background:linear-gradient(135deg,#1a2a25,#2d4040)}
+.dest-overlay{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.dest-name{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--snow);letter-spacing:1px}
+.dest-tag{font-size:0.72rem;color:var(--mist);letter-spacing:2px;text-transform:uppercase}
+.dest-diff{position:absolute;top:1rem;right:1rem;padding:.3rem .8rem;font-size:0.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.diff-hard{background:var(--rust);color:var(--snow)}
+.diff-mod{background:#4a7c59;color:var(--snow)}
+.diff-easy{background:#4a6a7c;color:var(--snow)}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.testi-card{background:var(--snow);border:1px solid var(--border);padding:2rem}
+.testi-quote{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.05rem;line-height:1.6;color:var(--ink);margin-bottom:1.5rem}
+.testi-author{display:flex;align-items:center;gap:.8rem}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:var(--rust-light);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:var(--rust)}
+.testi-name{font-weight:600;font-size:.85rem;color:var(--ink)}
+.testi-meta{font-size:.72rem;color:var(--mist)}
+.testi-stars{color:var(--rust);font-size:.9rem;margin-bottom:1rem}
+
+/* RENT FORM */
+.rent-section{background:var(--ink)}
+.rent-section .section-title{color:var(--snow)}
+.rent-section .section-label{color:var(--rust)}
+.rent-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:1rem;align-items:end;margin-top:2.5rem;background:rgba(255,255,255,.05);padding:2rem;border:1px solid rgba(255,255,255,.1)}
+.form-group{display:flex;flex-direction:column;gap:.5rem}
+.form-group label{font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--mist)}
+.form-group select,.form-group input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:var(--snow);padding:.8rem 1rem;font-family:'Inter',sans-serif;font-size:.9rem;outline:none;transition:border .2s}
+.form-group select:focus,.form-group input:focus{border-color:var(--rust)}
+.form-group select option{background:var(--charcoal)}
+.search-btn{background:var(--rust);color:var(--snow);border:none;padding:1rem 2rem;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s;white-space:nowrap}
+.search-btn:hover{background:#a83a12}
+
+/* FOOTER */
+footer{background:#080808;color:var(--mist);padding:4rem 3rem 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .nav-logo{font-size:2rem;display:block;margin-bottom:1rem}
+.footer-desc{font-size:.85rem;line-height:1.7;color:#666;max-width:260px}
+.footer-col h4{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--snow);margin-bottom:1.2rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-col a{font-size:.85rem;color:#666;text-decoration:none;transition:color .2s}
+.footer-col a:hover{color:var(--rust)}
+.footer-bottom{border-top:1px solid #1a1a1a;padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}.hero-right{display:none}
+  .categories-grid,.gear-grid,.steps-row,.testi-grid{grid-template-columns:1fr 1fr}
+  .dest-grid{grid-template-columns:1fr;height:auto}
+  .dest-card:first-child{grid-row:auto}
+  .rent-form{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .section{padding:4rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Trail<span>Rent</span></div>
+  <ul class="nav-links">
+    <li><a href="#gear">Gear</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <button class="nav-cta">Rent Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">India's #1 Trekking Gear Rental</p>
+    <h1 class="hero-title">Gear Up.<br/><em>Go</em><br/>Further.</h1>
+    <p class="hero-sub">Premium trekking, camping, and travel equipment on rent — delivered to your doorstep. From Everest Base Camp to Kedarkantha, we've got you covered.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('rent').scrollIntoView({behavior:'smooth'})">Browse Gear</button>
+      <button class="btn-outline">View Destinations</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <rect width="600" height="700" fill="#0d0d0d"/>
+      <polygon points="300,80 120,420 480,420" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1"/>
+      <polygon points="300,80 220,300 380,300" fill="#f5f2ed" opacity="0.9"/>
+      <polygon points="300,80 260,200 300,180 340,200" fill="#e0dbd4"/>
+      <polygon points="100,420 0,560 600,560 500,420 400,480 300,420 200,470" fill="#141414"/>
+      <polygon points="0,560 0,700 600,700 600,560" fill="#0d0d0d"/>
+      <circle cx="480" cy="120" r="45" fill="none" stroke="#c94a1a" stroke-width="0.8" opacity="0.4"/>
+      <circle cx="480" cy="120" r="35" fill="#1a1a1a"/>
+      <text x="480" y="115" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#888" letter-spacing="1">ALT</text>
+      <text x="480" y="130" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="18" fill="#f5f2ed">8848m</text>
+      <line x1="300" y1="80" x2="480" y2="120" stroke="#c94a1a" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.4"/>
+      <text x="50" y="600" font-family="Bebas Neue,sans-serif" font-size="80" fill="#f5f2ed" opacity="0.04" letter-spacing="2">SUMMIT</text>
+    </svg>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Gear Items</span></div>
+      <div class="stat-item"><span class="stat-num">80+</span><span class="stat-label">Destinations</span></div>
+      <div class="stat-item"><span class="stat-num">12K+</span><span class="stat-label">Trekkers Served</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>Tents</span><span class="dot">•</span>
+    <span>Sleeping Bags</span><span class="dot">•</span>
+    <span>Trekking Poles</span><span class="dot">•</span>
+    <span>Crampons</span><span class="dot">•</span>
+    <span>Harnesses</span><span class="dot">•</span>
+    <span>Headlamps</span><span class="dot">•</span>
+    <span>Backpacks</span><span class="dot">•</span>
+    <span>Ice Axes</span><span class="dot">•</span>
+    <span>Jackets</span><span class="dot">•</span>
+    <span>Gaiters</span><span class="dot">•</span>
+    <span>Tents</span><span class="dot">•</span>
+    <span>Sleeping Bags</span><span class="dot">•</span>
+    <span>Trekking Poles</span><span class="dot">•</span>
+    <span>Crampons</span><span class="dot">•</span>
+    <span>Harnesses</span><span class="dot">•</span>
+    <span>Headlamps</span><span class="dot">•</span>
+    <span>Backpacks</span><span class="dot">•</span>
+    <span>Ice Axes</span><span class="dot">•</span>
+    <span>Jackets</span><span class="dot">•</span>
+    <span>Gaiters</span><span class="dot">•</span>
+  </div>
+</div>
+
+<!-- RENT FORM -->
+<section class="rent-section section" id="rent">
+  <p class="section-label">Quick Rental</p>
+  <h2 class="section-title" style="color:#fff">Find your gear</h2>
+  <div class="rent-form">
+    <div class="form-group">
+      <label>Destination</label>
+      <select>
+        <option>Select trek / destination</option>
+        <option>Everest Base Camp</option>
+        <option>Kedarkantha</option>
+        <option>Roopkund</option>
+        <option>Hampta Pass</option>
+        <option>Chadar Trek</option>
+        <option>Goecha La</option>
+        <option>Annapurna Circuit</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Start Date</label>
+      <input type="date"/>
+    </div>
+    <div class="form-group">
+      <label>Return Date</label>
+      <input type="date"/>
+    </div>
+    <button class="search-btn">Search Gear →</button>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="gear">
+  <p class="section-label">What do you need?</p>
+  <h2 class="section-title">Shop by category</h2>
+  <div class="categories-grid">
+    <div class="cat-card">
+      <div class="cat-icon-area">⛺</div>
+      <div class="cat-body">
+        <div class="cat-name">Camping & Shelter</div>
+        <div class="cat-count">84 items available</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon-area">🎒</div>
+      <div class="cat-body">
+        <div class="cat-name">Packs & Bags</div>
+        <div class="cat-count">62 items available</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon-area">🧊</div>
+      <div class="cat-body">
+        <div class="cat-name">Snow & Ice Gear</div>
+        <div class="cat-count">45 items available</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon-area">🧥</div>
+      <div class="cat-body">
+        <div class="cat-name">Clothing & Layers</div>
+        <div class="cat-count">120 items available</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED GEAR -->
+<section class="section featured">
+  <p class="section-label">Top Picks</p>
+  <h2 class="section-title">Featured gear</h2>
+  <div class="gear-grid">
+    <div class="gear-card">
+      <div class="gear-img">
+        <div class="gear-badge">Most Rented</div>
+        ⛺
+      </div>
+      <div class="gear-body">
+        <div class="gear-name">3-Season Tent (2P)</div>
+        <div class="gear-brand">Black Diamond • Hilight 3P</div>
+        <div class="gear-price-row">
+          <div><span class="gear-price">₹350</span> <span class="gear-per">/ day</span></div>
+          <button class="rent-btn">Rent</button>
+        </div>
+      </div>
+    </div>
+    <div class="gear-card">
+      <div class="gear-img">
+        <div class="gear-badge">High Altitude</div>
+        🧊
+      </div>
+      <div class="gear-body">
+        <div class="gear-name">Sleeping Bag -20°C</div>
+        <div class="gear-brand">Marmot • Helium 15</div>
+        <div class="gear-price-row">
+          <div><span class="gear-price">₹280</span> <span class="gear-per">/ day</span></div>
+          <button class="rent-btn">Rent</button>
+        </div>
+      </div>
+    </div>
+    <div class="gear-card">
+      <div class="gear-img">
+        <div class="gear-badge">New Arrival</div>
+        🎒
+      </div>
+      <div class="gear-body">
+        <div class="gear-name">65L Trekking Pack</div>
+        <div class="gear-brand">Osprey • Atmos AG 65</div>
+        <div class="gear-price-row">
+          <div><span class="gear-price">₹220</span> <span class="gear-per">/ day</span></div>
+          <button class="rent-btn">Rent</button>
+        </div>
+      </div>
+    </div>
+    <div class="gear-card">
+      <div class="gear-img">⛏️</div>
+      <div class="gear-body">
+        <div class="gear-name">Ice Axe + Crampons</div>
+        <div class="gear-brand">Petzl • Combo Set</div>
+        <div class="gear-price-row">
+          <div><span class="gear-price">₹400</span> <span class="gear-per">/ day</span></div>
+          <button class="rent-btn">Rent</button>
+        </div>
+      </div>
+    </div>
+    <div class="gear-card">
+      <div class="gear-img">🧥</div>
+      <div class="gear-body">
+        <div class="gear-name">Down Jacket 700-fill</div>
+        <div class="gear-brand">Arc'teryx • Cerium LT</div>
+        <div class="gear-price-row">
+          <div><span class="gear-price">₹300</span> <span class="gear-per">/ day</span></div>
+          <button class="rent-btn">Rent</button>
+        </div>
+      </div>
+    </div>
+    <div class="gear-card">
+      <div class="gear-img">🔦</div>
+      <div class="gear-body">
+        <div class="gear-name">Headlamp 750 lm</div>
+        <div class="gear-brand">Petzl • Actik Core</div>
+        <div class="gear-price-row">
+          <div><span class="gear-price">₹80</span> <span class="gear-per">/ day</span></div>
+          <button class="rent-btn">Rent</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="how">
+  <p class="section-label">Simple process</p>
+  <h2 class="section-title">How it works</h2>
+  <div class="steps-row">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Choose your gear</div>
+      <div class="step-desc">Browse 500+ items by destination, difficulty, or category. Filter by size, brand, and availability.</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Pick dates & deliver</div>
+      <div class="step-desc">Set rental dates and get gear delivered to your home, hostel, or base camp location.</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Trek & explore</div>
+      <div class="step-desc">Use professional-grade equipment on your expedition. Our gear is sanitized and safety-checked before every rental.</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Return or extend</div>
+      <div class="step-desc">Drop off at any partner location or extend your rental directly from the app. No stress.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="section" id="destinations">
+  <p class="section-label">Where will you go?</p>
+  <h2 class="section-title">Popular treks</h2>
+  <div class="dest-grid">
+    <div class="dest-card">
+      <div class="dest-bg">🏔️</div>
+      <div class="diff-hard dest-diff">Hard</div>
+      <div class="dest-overlay">
+        <div class="dest-tag">Nepal • 5,364m summit</div>
+        <div class="dest-name">Everest Base Camp</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-bg">❄️</div>
+      <div class="diff-mod dest-diff">Moderate</div>
+      <div class="dest-overlay">
+        <div class="dest-tag">Uttarakhand • 3,900m</div>
+        <div class="dest-name">Kedarkantha</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-bg">🌊</div>
+      <div class="diff-hard dest-diff">Hard</div>
+      <div class="dest-overlay">
+        <div class="dest-tag">Ladakh • Frozen river</div>
+        <div class="dest-name">Chadar Trek</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-bg">🌲</div>
+      <div class="diff-mod dest-diff">Moderate</div>
+      <div class="dest-overlay">
+        <div class="dest-tag">Himachal • 4,270m pass</div>
+        <div class="dest-name">Hampta Pass</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-bg">🗻</div>
+      <div class="diff-easy dest-diff">Easy</div>
+      <div class="dest-overlay">
+        <div class="dest-tag">Sikkim • 4,940m</div>
+        <div class="dest-name">Goecha La</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="reviews" style="background:var(--snow)">
+  <p class="section-label">From the trail</p>
+  <h2 class="section-title">What trekkers say</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"Rented a complete EBC kit — tent, sleeping bag, crampons, the works. Everything arrived on time and in perfect condition. Saved me ₹80,000 in gear costs."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">RK</div>
+        <div>
+          <div class="testi-name">Rahul Kapoor</div>
+          <div class="testi-meta">Everest Base Camp, 2025</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"As a solo trekker, buying all this gear never made sense. TrailRent changed everything — I trek 8–10 times a year and just rent what I need."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">PS</div>
+        <div>
+          <div class="testi-name">Priya Sharma</div>
+          <div class="testi-meta">Roopkund + Hampta Pass</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★☆</div>
+      <div class="testi-quote">"The down jacket and sleeping bag for Chadar were absolute lifesavers at -25°C. Quality gear, zero hassle. Will rent again for my Spiti Valley trip."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">AM</div>
+        <div>
+          <div class="testi-name">Amit Mehta</div>
+          <div class="testi-meta">Chadar Trek, Jan 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">Trail<span style="color:var(--rust)">Rent</span></span>
+      <p class="footer-desc">India's most trusted trekking gear rental platform. From weekenders to Himalayan expeditions — we've got your back.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Gear</h4>
+      <ul>
+        <li><a href="#">Tents & Shelter</a></li>
+        <li><a href="#">Sleeping Bags</a></li>
+        <li><a href="#">Backpacks</a></li>
+        <li><a href="#">Snow Gear</a></li>
+        <li><a href="#">Clothing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <ul>
+        <li><a href="#">Himachal Pradesh</a></li>
+        <li><a href="#">Uttarakhand</a></li>
+        <li><a href="#">Ladakh</a></li>
+        <li><a href="#">Sikkim</a></li>
+        <li><a href="#">Nepal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">How it Works</a></li>
+        <li><a href="#">Partner With Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TrailRent. All rights reserved.</span>
+    <span style="color:var(--rust)">Made for the mountains. 🏔️</span>
+  </div>
+</footer>
+
+</body>
+</html>
